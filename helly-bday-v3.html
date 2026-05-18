@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habbi Helly — 29 ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#04040a;
+  --cream:#f7f1e3;
+  --gold:#d4a017;
+  --gold2:#f0c040;
+  --gold3:#fff3b0;
+  --red:#b52a1c;
+  --white:#ffffff;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:#04040a;
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+#cur{
+  position:fixed;width:14px;height:14px;
+  background:var(--gold2);border-radius:50%;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 12px var(--gold2),0 0 24px var(--gold);
+  transition:width .1s,height .1s;
+  mix-blend-mode:screen;
+}
+#cur.big{width:28px;height:28px}
+
+/* ── GLITTER CANVAS ── */
+#gc{position:fixed;inset:0;pointer-events:none;z-index:99998}
+
+/* ── MJ SILHOUETTE (fedora hat + one glove glow) ── */
+#mj-wrap{
+  position:fixed;bottom:0;left:-10px;
+  width:90px;height:180px;
+  pointer-events:none;z-index:99990;
+  animation:mjSlide 1.2s cubic-bezier(.25,1,.5,1) both;
+}
+@keyframes mjSlide{from{transform:translateX(-120px)}to{transform:translateX(0)}}
+#mj-svg{width:100%;height:100%}
+.mj-glow{
+  filter:drop-shadow(0 0 8px var(--gold2)) drop-shadow(0 0 20px var(--gold));
+}
+.glove-glow{
+  animation:gloveFlash 1.6s ease infinite;
+}
+@keyframes gloveFlash{
+  0%,100%{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--gold2))}
+  50%{filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 30px var(--gold2)) drop-shadow(0 0 50px #fff)}
+}
+
+/* ── SPARKLE STARS ── */
+.spark{
+  position:fixed;pointer-events:none;z-index:99997;
+  font-size:16px;color:var(--gold2);
+  animation:sparkFly .8s ease forwards;
+}
+@keyframes sparkFly{
+  0%{opacity:1;transform:scale(0) rotate(0deg)}
+  50%{opacity:1;transform:scale(1.6) rotate(200deg)}
+  100%{opacity:0;transform:scale(.5) rotate(400deg) translateY(-40px)}
+}
+
+/* ── MUSIC CONTROLS ── */
+#music-panel{
+  position:fixed;bottom:24px;right:24px;
+  z-index:99995;display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+}
+#play-btn{
+  background:var(--gold);border:none;
+  color:var(--ink);font-size:10px;font-family:inherit;
+  letter-spacing:.3em;text-transform:uppercase;font-weight:700;
+  padding:14px 22px;cursor:none;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 0 30px rgba(212,160,23,.6);
+  transition:background .2s,box-shadow .2s;
+}
+#play-btn:hover{background:var(--gold2);box-shadow:0 0 50px rgba(240,192,64,.8)}
+#play-btn.on{background:var(--red);color:var(--cream);box-shadow:0 0 40px rgba(181,42,28,.7)}
+#play-btn .ico{font-size:20px;line-height:1}
+#viz-bars{
+  display:flex;gap:3px;align-items:flex-end;height:36px;
+  opacity:0;transition:opacity .4s;
+}
+#viz-bars.on{opacity:1}
+#viz-bars span{
+  width:5px;background:var(--gold);border-radius:3px;
+  transition:height .08s ease;
+}
+
+/* ── FLOATING ARABIC LETTERS ── */
+.ara-float{
+  position:fixed;pointer-events:none;z-index:99985;
+  font-family:'Noto Naskh Arabic',serif;
+  color:var(--gold);opacity:0;
+  animation:araFloat linear infinite;
+}
+@keyframes araFloat{
+  0%{opacity:0;transform:translateY(0) rotate(-5deg)}
+  10%{opacity:.5}
+  90%{opacity:.2}
+  100%{opacity:0;transform:translateY(-100vh) rotate(10deg)}
+}
+
+/* ── GEOMETRIC SHIMMER OVERLAY ── */
+.geo-shimmer{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.geo-shimmer::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 35%,rgba(240,192,64,.13) 50%,transparent 65%);
+  background-size:200% 100%;
+  animation:sweep 2.8s ease infinite;
+}
+@keyframes sweep{
+  0%{background-position:200% 0}
+  100%{background-position:-100% 0}
+}
+
+/* ══════════════════════════════
+   CARD
+══════════════════════════════ */
+.card{
+  max-width:920px;margin:0 auto;
+  box-shadow:0 0 80px rgba(212,160,23,.25),0 0 200px rgba(212,160,23,.08);
+  position:relative;
+}
+
+/* ── ARABESQUE HEADER BAND ── */
+.ara-band{
+  width:100%;height:100px;
+  background:var(--gold);
+  position:relative;overflow:hidden;
+}
+.ara-band canvas{position:absolute;inset:0;width:100%;height:100%}
+.ara-band .geo-shimmer{z-index:2}
+
+/* ── RULE ── */
+.rule{
+  height:4px;
+  background:linear-gradient(90deg,var(--ink) 33%,var(--gold) 33% 66%,var(--red) 66%);
+  position:relative;overflow:hidden;
+}
+.rule::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  background-size:40% 100%;
+  animation:ruleFlash 2s ease infinite;
+}
+@keyframes ruleFlash{
+  0%{background-position:-100% 0}
+  100%{background-position:250% 0}
+}
+
+/* ── HEADER ── */
+.hdr{
+  background:var(--ink);
+  padding:52px 64px 40px;
+  position:relative;overflow:hidden;
+}
+.hdr-ghost{
+  position:absolute;right:30px;top:50%;transform:translateY(-50%);
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:220px;line-height:1;font-weight:700;
+  color:var(--gold);opacity:.06;
+  animation:ghostPulse 4s ease infinite;
+  pointer-events:none;
+}
+@keyframes ghostPulse{
+  0%,100%{opacity:.06}50%{opacity:.14}
+}
+.hdr-tag{
+  font-size:10px;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+  display:flex;align-items:center;gap:14px;
+}
+.hdr-tag::before,.hdr-tag::after{content:'◆';font-size:6px}
+.habbi{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:24px;color:var(--gold3);
+  display:block;margin-bottom:12px;
+}
+.helly{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(76px,13vw,140px);
+  color:var(--cream);line-height:.86;
+  display:block;position:relative;z-index:1;
+  animation:hellyPulse 3s ease infinite;
+}
+@keyframes hellyPulse{
+  0%,100%{text-shadow:0 0 60px rgba(212,160,23,.2)}
+  50%{text-shadow:0 0 100px rgba(240,192,64,.5),0 0 200px rgba(212,160,23,.2)}
+}
+.helly em{color:var(--gold);font-style:normal}
+.dust-wrap{position:absolute;inset:0;pointer-events:none}
+.dust{
+  position:absolute;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--gold2);
+  animation:dustRise linear infinite;
+  opacity:0;
+}
+@keyframes dustRise{
+  0%{opacity:0;transform:translateY(0) scale(1)}
+  15%{opacity:.9}
+  85%{opacity:.4}
+  100%{opacity:0;transform:translateY(-100px) scale(0)}
+}
+
+/* ── TICKER ── */
+.ticker{
+  background:var(--gold);
+  padding:9px 0;overflow:hidden;white-space:nowrap;
+  position:relative;
+}
+.ticker-inner{
+  display:inline-block;
+  animation:tick 18s linear infinite;
+  font-size:11px;letter-spacing:.25em;font-weight:700;color:var(--ink);
+  text-transform:uppercase;
+}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── NUMBER BLOCK ── */
+.num-block{display:flex;align-items:stretch}
+.num-col{
+  background:var(--gold);
+  width:130px;min-width:130px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:36px 18px;position:relative;overflow:hidden;
+}
+.num-col::before{content:'';position:absolute;inset:10px;border:1px solid rgba(10,10,10,.22);z-index:1}
+.num-col .geo-shimmer{z-index:2}
+.n29{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:80px;color:var(--ink);line-height:1;
+  letter-spacing:-.04em;position:relative;z-index:3;
+}
+.n29-sub{
+  font-size:9px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--ink);opacity:.65;margin-top:4px;position:relative;z-index:3;
+}
+.main-txt{
+  flex:1;background:var(--cream);
+  padding:40px 52px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.bday-sub{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.bday{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(30px,4.5vw,50px);line-height:1.05;margin-bottom:12px;
+}
+.bday em{color:var(--red);font-style:italic}
+.dawn{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:17px;line-height:1.6;opacity:.8;max-width:400px;
+}
+.orn{color:var(--gold);font-size:22px;letter-spacing:.6em;margin:14px 0}
+
+/* ── DJ SECTION ── */
+.dj{
+  background:var(--red);
+  padding:52px 64px;position:relative;overflow:hidden;
+}
+.dj-bg{
+  position:absolute;left:-30px;top:50%;transform:translateY(-50%);
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:240px;color:rgba(255,255,255,.04);line-height:1;
+  pointer-events:none;
+  animation:djPulse 3s ease infinite;
+}
+@keyframes djPulse{0%,100%{opacity:.6}50%{opacity:1}}
+.dj-tag{
+  font-size:9px;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:14px;position:relative;z-index:1;
+}
+.dj-name{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(44px,8vw,90px);color:var(--cream);
+  line-height:.9;margin-bottom:12px;position:relative;z-index:1;
+}
+.dj-name .hectic{
+  color:var(--gold2);
+  animation:flicker 5s ease infinite;
+}
+@keyframes flicker{
+  0%,95%,100%{opacity:1}
+  96%{opacity:.3}97%{opacity:1}98.5%{opacity:.1}99%{opacity:1}
+}
+.takeover{
+  font-size:14px;color:rgba(255,255,255,.65);
+  font-style:italic;letter-spacing:.05em;position:relative;z-index:1;
+}
+.inshalla{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:36px;color:var(--gold2);
+  display:block;margin-top:14px;
+  text-align:right;padding-right:24px;
+  position:relative;z-index:1;
+  animation:arabicGlow 3s ease infinite;
+}
+@keyframes arabicGlow{
+  0%,100%{text-shadow:0 0 20px rgba(240,192,64,.3)}
+  50%{text-shadow:0 0 40px rgba(240,192,64,.8),0 0 80px rgba(240,192,64,.3)}
+}
+
+/* ── GIFTS ── */
+.gifts{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  border-top:4px solid var(--ink);
+}
+.gift{
+  padding:38px 34px;
+  border-right:1px solid rgba(10,10,10,.12);
+  position:relative;overflow:hidden;background:var(--cream);
+  transition:transform .25s ease;cursor:none;
+}
+.gift:hover{transform:translateY(-4px)}
+.gift:hover .geo-shimmer::after{animation-duration:1.2s}
+.gift:last-child{border-right:none}
+.gift:nth-child(2){background:var(--ink)}
+.gift-num{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:70px;line-height:1;margin-bottom:10px;display:block;
+  color:var(--gold3);
+}
+.gift:nth-child(2) .gift-num{color:var(--gold)}
+.gift-ttl{
+  font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  font-weight:700;margin-bottom:10px;color:var(--ink);
+}
+.gift:nth-child(2) .gift-ttl{color:var(--cream)}
+.gift-desc{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:14px;line-height:1.6;color:rgba(10,10,10,.7);
+}
+.gift:nth-child(2) .gift-desc{color:rgba(247,241,227,.6)}
+
+/* ── ACCOMPANIMENT ── */
+.acc{
+  background:var(--gold);
+  padding:40px 64px;
+  display:flex;align-items:center;gap:52px;
+  position:relative;overflow:hidden;
+}
+.acc::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 0L44 22L22 44L0 22Z' fill='none' stroke='%23b88a00' stroke-width='1' opacity='0.35'/%3E%3C/svg%3E");
+  background-size:44px 44px;
+}
+.acc-txt{
+  flex:1;position:relative;z-index:1;
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-style:italic;color:var(--ink);line-height:1.4;
+}
+.acc-icons{display:flex;gap:44px;position:relative;z-index:1;flex-wrap:wrap}
+.acc-ico{text-align:center}
+.ico-em{
+  font-size:40px;display:block;margin-bottom:6px;
+  animation:bounce 2.2s ease infinite;
+}
+.acc-ico:nth-child(2) .ico-em{animation-delay:.35s}
+.acc-ico:nth-child(3) .ico-em{animation-delay:.7s}
+@keyframes bounce{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-8px) rotate(3deg)}
+}
+.ico-lbl{
+  font-size:9px;letter-spacing:.32em;text-transform:uppercase;
+  font-weight:700;color:var(--ink);
+}
+
+/* ── FOOTER ── */
+.ftr{
+  background:var(--ink);
+  padding:52px 64px;position:relative;overflow:hidden;
+}
+.ftr-ghost{
+  position:absolute;right:40px;bottom:16px;
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:90px;color:var(--gold);
+  opacity:.06;font-weight:700;pointer-events:none;
+  animation:ghostPulse 5s ease infinite;
+}
+.ftr-grid{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:end}
+.mashalla{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:40px;color:var(--gold);
+  display:block;margin-bottom:16px;
+  text-shadow:0 0 30px rgba(212,160,23,.5);
+}
+.love-txt{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:22px;color:var(--cream);line-height:1.5;margin-bottom:28px;
+}
+.sigs{border-top:1px solid rgba(247,241,227,.14);padding-top:22px}
+.sig-lbl{
+  font-size:9px;letter-spacing:.42em;text-transform:uppercase;
+  color:rgba(247,241,227,.3);margin-bottom:12px;
+}
+.sig-names{display:flex;gap:36px;align-items:baseline}
+.sig-name{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:24px;color:var(--cream);
+}
+.sig-sub{
+  font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-top:4px;line-height:1.4;
+}
+.sig-and{color:rgba(247,241,227,.28);font-size:13px}
+.ftr-r{text-align:right}
+.nz-badge{
+  background:var(--gold);color:var(--ink);
+  font-size:8px;letter-spacing:.32em;text-transform:uppercase;
+  font-weight:700;padding:5px 12px;
+  display:inline-block;margin-bottom:10px;
+}
+.ftr-arabic{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:32px;color:var(--gold2);
+  display:block;line-height:1.3;
+}
+
+/* ── BOTTOM ── */
+.btm{
+  background:var(--gold);
+  padding:20px 64px;
+  display:flex;justify-content:center;align-items:center;gap:22px;
+  overflow:hidden;position:relative;
+}
+.btm::before,.btm::after{
+  content:'❖ ◆ ❖ ◆ ❖ ◆ ❖ ◆ ❖ ◆ ❖ ◆ ❖ ◆ ❖ ◆ ❖ ◆ ❖';
+  font-size:8px;color:var(--ink);opacity:.28;
+  letter-spacing:.32em;white-space:nowrap;overflow:hidden;
+}
+.btm-c{font-size:18px;color:var(--ink);flex-shrink:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .hdr{padding:32px 28px 28px}
+  .helly{font-size:clamp(60px,18vw,90px)}
+  .num-block{flex-direction:column}
+  .num-col{width:100%;min-width:unset;flex-direction:row;gap:14px;justify-content:flex-start;padding:20px 28px}
+  .main-txt{padding:26px 28px}
+  .dj{padding:38px 28px}
+  .gifts{grid-template-columns:1fr}
+  .gift{border-right:none;border-bottom:1px solid rgba(10,10,10,.1)}
+  .acc{padding:30px 28px;flex-direction:column;align-items:flex-start;gap:26px}
+  .ftr{padding:38px 28px}
+  .ftr-grid{grid-template-columns:1fr}
+  .ftr-r{text-align:left}
+  .sig-names{flex-direction:column;gap:18px}
+  body{cursor:auto}
+  #cur{display:none}
+  #mj-wrap{display:none}
+}
+
+/* ── ENTRY ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.card>*{animation:fadeUp .7s cubic-bezier(.22,1,.36,1) both}
+.card>*:nth-child(1){animation-delay:.06s}
+.card>*:nth-child(2){animation-delay:.12s}
+.card>*:nth-child(3){animation-delay:.18s}
+.card>*:nth-child(4){animation-delay:.24s}
+.card>*:nth-child(5){animation-delay:.30s}
+.card>*:nth-child(6){animation-delay:.36s}
+.card>*:nth-child(7){animation-delay:.42s}
+.card>*:nth-child(8){animation-delay:.48s}
+.card>*:nth-child(9){animation-delay:.54s}
+.card>*:nth-child(10){animation-delay:.60s}
+.card>*:nth-child(11){animation-delay:.65s}
+.card>*:nth-child(12){animation-delay:.70s}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<canvas id="gc"></canvas>
+
+<!-- MJ Silhouette -->
+<div id="mj-wrap">
+<svg id="mj-svg" viewBox="0 0 90 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Hat brim -->
+  <ellipse cx="45" cy="28" rx="36" ry="8" fill="#1a1208" class="mj-glow"/>
+  <!-- Hat top -->
+  <rect x="24" y="6" width="42" height="23" rx="3" fill="#1a1208" class="mj-glow"/>
+  <!-- Hat band -->
+  <rect x="24" y="26" width="42" height="5" fill="#d4a017"/>
+  <!-- Head -->
+  <ellipse cx="45" cy="52" rx="16" ry="18" fill="#1a1208" class="mj-glow"/>
+  <!-- Body / jacket -->
+  <path d="M22 75 Q20 110 18 145 L40 148 L45 105 L50 148 L72 145 Q70 110 68 75 Q56 68 45 70 Q34 68 22 75Z" fill="#1a1208" class="mj-glow"/>
+  <!-- Left arm (raised) -->
+  <path d="M22 78 Q10 90 6 108 Q10 112 14 110 Q18 95 26 84Z" fill="#1a1208" class="mj-glow"/>
+  <!-- White glove on left hand -->
+  <ellipse cx="8" cy="112" rx="9" ry="7" fill="#fffde8" class="glove-glow"/>
+  <!-- Right arm down -->
+  <path d="M68 78 Q76 90 80 110 Q76 114 72 112 Q69 95 64 84Z" fill="#1a1208" class="mj-glow"/>
+  <!-- Pants -->
+  <rect x="30" y="145" width="12" height="32" rx="2" fill="#0d0d14" class="mj-glow"/>
+  <rect x="48" y="145" width="12" height="32" rx="2" fill="#0d0d14" class="mj-glow"/>
+  <!-- Socks - white flash -->
+  <rect x="30" y="166" width="12" height="8" rx="1" fill="#f0f0f0"/>
+  <!-- Shoes -->
+  <ellipse cx="36" cy="176" rx="10" ry="5" fill="#0a0a0a"/>
+  <ellipse cx="54" cy="176" rx="10" ry="5" fill="#0a0a0a"/>
+  <!-- Gold sequin dots on jacket -->
+  <circle cx="42" cy="82" r="2" fill="#d4a017" opacity=".8"/>
+  <circle cx="48" cy="88" r="2" fill="#d4a017" opacity=".8"/>
+  <circle cx="42" cy="94" r="1.5" fill="#d4a017" opacity=".6"/>
+  <circle cx="48" cy="100" r="1.5" fill="#d4a017" opacity=".6"/>
+</svg>
+</div>
+
+<!-- Music panel -->
+<div id="music-panel">
+  <div id="viz-bars">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <button id="play-btn">
+    <span class="ico">♪</span>
+    <span id="btn-lbl">Play Music</span>
+  </button>
+</div>
+
+<div class="card">
+
+  <!-- ARABESQUE TOP BAND -->
+  <div class="ara-band">
+    <canvas id="ara-c"></canvas>
+    <div class="geo-shimmer"></div>
+  </div>
+  <div class="rule"></div>
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-ghost">٢٩</div>
+    <div class="hdr-tag">Birthday Proclamation — 2026</div>
+    <span class="habbi">حبّي هيلي !</span>
+    <span class="helly">Hell<em>y</em></span>
+    <div class="dust-wrap">
+      <div class="dust" style="left:12%;top:85%;animation-duration:3.2s;animation-delay:0s;width:3px;height:3px"></div>
+      <div class="dust" style="left:28%;top:88%;animation-duration:2.6s;animation-delay:.8s;width:5px;height:5px;background:var(--gold3)"></div>
+      <div class="dust" style="left:50%;top:82%;animation-duration:3.5s;animation-delay:.3s"></div>
+      <div class="dust" style="left:68%;top:90%;animation-duration:2.9s;animation-delay:1.4s;width:3px;height:3px;background:var(--gold3)"></div>
+      <div class="dust" style="left:84%;top:86%;animation-duration:3.8s;animation-delay:.6s"></div>
+      <div class="dust" style="left:40%;top:78%;animation-duration:3.1s;animation-delay:2s;width:2px;height:2px"></div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      ✦ HABBI HELLY ✦ حبّي هيلي ✦ HAPPY 29TH BIRDHDAY ✦ DJ HECTIC HELLY ✦ إن شاء الله ✦ KOOL STUDIOS ✦ REKORD BOX ✦ ما شاء الله ✦ WITH LOVE FROM PHEEBS &amp; JAWSH ✦ مع الحب ✦ HABBI HELLY ✦ حبّي هيلي ✦ HAPPY 29TH BIRDHDAY ✦ DJ HECTIC HELLY ✦ إن شاء الله ✦ KOOL STUDIOS ✦ REKORD BOX ✦ ما شاء الله ✦ WITH LOVE FROM PHEEBS &amp; JAWSH ✦ مع الحب ✦&nbsp;
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- 29 -->
+  <div class="num-block">
+    <div class="num-col">
+      <div class="geo-shimmer"></div>
+      <span class="n29">29</span>
+      <span class="n29-sub">Years</span>
+    </div>
+    <div class="main-txt">
+      <div class="bday-sub">Happy</div>
+      <div class="bday">Bird<em>h</em>day</div>
+      <div class="orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+      <p class="dawn">A new dawn awaits.</p>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- DJ -->
+  <div class="dj">
+    <div class="geo-shimmer"></div>
+    <div class="dj-bg">DJ</div>
+    <div class="dj-tag">Announcing the arrival of</div>
+    <div class="dj-name"><span class="hectic">DJ Hectic</span><br>Helly</div>
+    <div class="takeover">Will take over the world.</div>
+    <span class="inshalla">إن شاء الله</span>
+    <div class="dust-wrap">
+      <div class="dust" style="left:22%;top:88%;animation-duration:3s;animation-delay:.4s"></div>
+      <div class="dust" style="left:55%;top:85%;animation-duration:2.7s;animation-delay:1.1s;background:var(--gold3)"></div>
+      <div class="dust" style="left:78%;top:90%;animation-duration:3.4s;animation-delay:.2s"></div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- GIFTS -->
+  <div class="gifts">
+    <div class="gift">
+      <div class="geo-shimmer"></div>
+      <span class="gift-num">I</span>
+      <div class="gift-ttl">Rekord Box</div>
+      <p class="gift-desc">A full year's subscription — your weapon of choice, certified and loaded.</p>
+    </div>
+    <div class="gift">
+      <div class="geo-shimmer"></div>
+      <span class="gift-num">II</span>
+      <div class="gift-ttl">Jawshy's Archives</div>
+      <p class="gift-desc">A full raid of Jawshy's MP3 collection. Take what you need. Leave nothing behind.</p>
+    </div>
+    <div class="gift">
+      <div class="geo-shimmer"></div>
+      <span class="gift-num">III</span>
+      <div class="gift-ttl">Kool Studios</div>
+      <p class="gift-desc">Two sessions at Jawsh's newly opened Kool Studios. The room is yours.</p>
+    </div>
+  </div>
+
+  <!-- ACCOMPANIMENT -->
+  <div class="acc">
+    <div class="geo-shimmer"></div>
+    <p class="acc-txt">All accompanied by wine, dates, and love.</p>
+    <div class="acc-icons">
+      <div class="acc-ico"><span class="ico-em">🍷</span><div class="ico-lbl">Wine</div></div>
+      <div class="acc-ico"><span class="ico-em">🌴</span><div class="ico-lbl">Dates</div></div>
+      <div class="acc-ico"><span class="ico-em">🤍</span><div class="ico-lbl">Love</div></div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- FOOTER -->
+  <div class="ftr">
+    <div class="ftr-ghost">مع الحب</div>
+    <div class="ftr-grid">
+      <div>
+        <span class="mashalla">ما شاء الله!</span>
+        <p class="love-txt">Because we love you.</p>
+        <div class="sigs">
+          <div class="sig-lbl">With all our love, from</div>
+          <div class="sig-names">
+            <div><div class="sig-name">Pheebs</div></div>
+            <div class="sig-and">&amp;</div>
+            <div>
+              <div class="sig-name">Jawsh</div>
+              <div class="sig-sub">NZ's 8th most popular,<br>NY-based DJ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ftr-r">
+        <span class="nz-badge">New Zealand</span>
+        <span class="ftr-arabic">مع الحب</span>
+      </div>
+    </div>
+    <div class="dust-wrap">
+      <div class="dust" style="left:10%;top:88%;animation-duration:3.1s;animation-delay:.5s"></div>
+      <div class="dust" style="left:42%;top:85%;animation-duration:2.9s;animation-delay:1.3s;background:var(--gold3)"></div>
+      <div class="dust" style="left:72%;top:90%;animation-duration:3.6s;animation-delay:.9s"></div>
+    </div>
+  </div>
+
+  <div class="btm"><span class="btm-c">❖</span></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   CURSOR
+══════════════════════════════════════ */
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('button,.gift').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+/* ══════════════════════════════════════
+   ARABESQUE CANVAS
+══════════════════════════════════════ */
+function drawAra() {
+  const c = document.getElementById('ara-c');
+  c.width  = c.offsetWidth || 900;
+  c.height = c.offsetHeight || 100;
+  const cx = c.getContext('2d');
+  const W = c.width, H = c.height, S = 52;
+  cx.clearRect(0,0,W,H);
+  for (let x = 0; x <= W + S; x += S) {
+    for (let y = -S; y <= H + S; y += S) {
+      // outer ring
+      cx.beginPath(); cx.arc(x,y,S*.46,0,Math.PI*2);
+      cx.strokeStyle='rgba(10,10,10,.2)'; cx.lineWidth=.8; cx.stroke();
+      // inner ring
+      cx.beginPath(); cx.arc(x,y,S*.28,0,Math.PI*2);
+      cx.strokeStyle='rgba(255,243,176,.45)'; cx.lineWidth=.6; cx.stroke();
+      // petals
+      for (let i=0;i<8;i++) {
+        const a = i/8*Math.PI*2, a2 = a+Math.PI/8;
+        const r1=S*.28, r2=S*.46;
+        cx.beginPath();
+        cx.moveTo(x+r1*Math.cos(a),y+r1*Math.sin(a));
+        cx.lineTo(x+r2*Math.cos(a2),y+r2*Math.sin(a2));
+        cx.strokeStyle='rgba(10,10,10,.12)'; cx.lineWidth=.5; cx.stroke();
+      }
+      // center dot
+      cx.beginPath(); cx.arc(x,y,2.5,0,Math.PI*2);
+      cx.fillStyle='rgba(255,243,176,.5)'; cx.fill();
+    }
+  }
+}
+setTimeout(drawAra, 100);
+window.addEventListener('resize', drawAra);
+
+/* ══════════════════════════════════════
+   GLITTER PARTICLES
+══════════════════════════════════════ */
+const gc  = document.getElementById('gc');
+const gx  = gc.getContext('2d');
+let GW, GH;
+const particles = [];
+
+function resizeGC() {
+  GW = gc.width  = window.innerWidth;
+  GH = gc.height = window.innerHeight;
+}
+resizeGC();
+window.addEventListener('resize', resizeGC);
+
+const SHAPES = ['diamond','circle','star'];
+class P {
+  constructor(x,y,click=false) {
+    this.x=x; this.y=y;
+    this.sz  = click ? Math.random()*6+2 : Math.random()*3+1;
+    this.vx  = (Math.random()-.5)*(click?7:2.5);
+    this.vy  = (Math.random()-.5)*(click?7:2) - (click?2:.8);
+    this.life= 1;
+    this.dec = click ? .016 : .013+Math.random()*.01;
+    this.hue = 36+Math.random()*22;
+    this.light=click?78:65;
+    this.shape=SHAPES[Math.floor(Math.random()*SHAPES.length)];
+    this.rot=Math.random()*Math.PI*2;
+    this.rspd=(Math.random()-.5)*.15;
+  }
+  tick(){
+    this.x+=this.vx; this.y+=this.vy;
+    this.vy+=.055; this.life-=this.dec;
+    this.rot+=this.rspd;
+  }
+  draw(){
+    gx.save();
+    gx.globalAlpha=Math.max(0,this.life);
+    gx.fillStyle=`hsl(${this.hue},88%,${this.light}%)`;
+    gx.translate(this.x,this.y);
+    gx.rotate(this.rot);
+    if(this.shape==='diamond'){
+      gx.beginPath();
+      gx.moveTo(0,-this.sz); gx.lineTo(this.sz*.55,0);
+      gx.lineTo(0,this.sz); gx.lineTo(-this.sz*.55,0);
+      gx.closePath(); gx.fill();
+    } else if(this.shape==='star'){
+      drawStar(gx,0,0,5,this.sz,this.sz*.45);
+    } else {
+      gx.beginPath(); gx.arc(0,0,this.sz,0,Math.PI*2); gx.fill();
+    }
+    gx.restore();
+  }
+}
+function drawStar(ctx,cx,cy,pts,ro,ri){
+  ctx.beginPath();
+  for(let i=0;i<pts*2;i++){
+    const r=i%2===0?ro:ri;
+    const a=i*Math.PI/pts - Math.PI/2;
+    i===0?ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));
+  }
+  ctx.closePath(); ctx.fill();
+}
+
+let mx=-999,my=-999;
+document.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  if(Math.random()<.5) particles.push(new P(mx,my));
+});
+document.addEventListener('click', e=>{
+  for(let i=0;i<36;i++) particles.push(new P(e.clientX,e.clientY,true));
+  spawnBurst(e.clientX,e.clientY);
+});
+
+function spawnBurst(x,y) {
+  const syms=['✦','❖','◆','✧','★','✨','💛','◈'];
+  const el=document.createElement('div');
+  el.className='spark';
+  el.textContent=syms[Math.floor(Math.random()*syms.length)];
+  el.style.left=(x-12)+'px'; el.style.top=(y-12)+'px';
+  el.style.color=`hsl(${38+Math.random()*18},90%,68%)`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),900);
+}
+
+function glitterLoop(){
+  gx.clearRect(0,0,GW,GH);
+  for(let i=particles.length-1;i>=0;i--){
+    particles[i].tick(); particles[i].draw();
+    if(particles[i].life<=0) particles.splice(i,1);
+  }
+  gx.globalAlpha=1;
+  requestAnimationFrame(glitterLoop);
+}
+glitterLoop();
+
+/* ══════════════════════════════════════
+   FLOATING ARABIC LETTERS
+══════════════════════════════════════ */
+const araLetters=['ه','ل','ي','ح','ب','ي','م','ع','ش','ا','ء','و','ك','ر','ن','ج'];
+function spawnAraLetter(){
+  const el=document.createElement('div');
+  el.className='ara-float';
+  el.textContent=araLetters[Math.floor(Math.random()*araLetters.length)];
+  el.style.left=Math.random()*window.innerWidth+'px';
+  el.style.top=window.innerHeight+20+'px';
+  el.style.fontSize=(14+Math.random()*28)+'px';
+  el.style.animationDuration=(6+Math.random()*8)+'s';
+  el.style.animationDelay='0s';
+  el.style.opacity='0';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),16000);
+}
+setInterval(spawnAraLetter, 1200);
+
+/* ══════════════════════════════════════
+   WEB AUDIO — ARABIC MAQAM RAST
+   Synthesised oud + dumbek + drone
+   No external deps, no CDN, pure Web Audio API
+══════════════════════════════════════ */
+let AC=null, masterG=null, reverb=null, drone=null;
+let playing=false, seqTimer=null;
+const allNodes=[];
+let phraseIdx=0;
+
+// Maqam Rast in Hz — microtonal E half-flat via detune
+const RAST=[
+  {f:261.63,d:0},   // C4
+  {f:293.66,d:0},   // D4
+  {f:311.13,d:+48}, // Eb+48¢ (neutral third)
+  {f:349.23,d:0},   // F4
+  {f:392.00,d:0},   // G4
+  {f:440.00,d:0},   // A4
+  {f:466.16,d:0},   // Bb4
+  {f:523.25,d:0},   // C5
+  {f:587.33,d:0},   // D5
+  {f:130.81,d:0},   // C3 low
+];
+
+const PHRASES=[
+  [0,1,2,1,0,3,2,1,0],
+  [4,3,2,3,4,5,4,3,2,1,0],
+  [7,6,5,4,3,2,1,0],
+  [0,2,4,5,4,2,0],
+  [4,5,6,7,6,5,4,3,2,1],
+  [0,1,2,4,5,4,2,1,2,0],
+  [2,3,4,5,6,5,4,3,2,1,0],
+];
+
+function makeReverb(ac){
+  const cv=ac.createConvolver();
+  const len=ac.sampleRate*3;
+  const buf=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){
+    const d=buf.getChannelData(c);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.8);
+  }
+  cv.buffer=buf; return cv;
+}
+
+function makeOud(ac,freq,det,t,dur,vol=.16){
+  const env=ac.createGain();
+  // oud = sawtooth fundamental + harmonics + slight pitch vibrato
+  [1,2,3,4].forEach((harm,hi)=>{
+    const o=ac.createOscillator();
+    o.type=hi===0?'sawtooth':hi===1?'triangle':'sawtooth';
+    o.frequency.value=freq*harm;
+    o.detune.value=det+(hi*3);
+    // vibrato
+    const vib=ac.createOscillator();
+    const vibG=ac.createGain();
+    vib.frequency.value=5.5+Math.random();
+    vibG.gain.value=harm===1?6:2;
+    vib.connect(vibG); vibG.connect(o.detune);
+    const gHarm=ac.createGain();
+    gHarm.gain.value=[.55,.25,.12,.06][hi];
+    o.connect(gHarm); gHarm.connect(env);
+    o.start(t); vib.start(t);
+    o.stop(t+dur+.15); vib.stop(t+dur+.15);
+    allNodes.push(o,vib);
+  });
+  env.gain.setValueAtTime(0,t);
+  env.gain.linearRampToValueAtTime(vol,t+.018);
+  env.gain.setTargetAtTime(vol*.55,t+.06,.08);
+  env.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  env.connect(reverb); env.connect(masterG);
+}
+
+// Dumbek — synthesised from noise + tuned sine
+function makeDrum(ac,t,type){
+  const buf=ac.createBuffer(1,Math.floor(ac.sampleRate*.18),ac.sampleRate);
+  const d=buf.getChannelData(0);
+  if(type==='dum'){
+    for(let i=0;i<d.length;i++){
+      const e=Math.exp(-i/(ac.sampleRate*.07));
+      const pitch=200*(1-i/d.length*.6);
+      d[i]=Math.sin(2*Math.PI*pitch*i/ac.sampleRate)*e*.9;
+    }
+  } else if(type==='tek'){
+    for(let i=0;i<d.length;i++){
+      const e=Math.exp(-i/(ac.sampleRate*.022));
+      d[i]=((Math.random()*2-1)*.45+Math.sin(2*Math.PI*850*i/ac.sampleRate)*.3)*e;
+    }
+  } else {
+    for(let i=0;i<d.length;i++){
+      const e=Math.exp(-i/(ac.sampleRate*.013));
+      d[i]=((Math.random()*2-1)*.3+Math.sin(2*Math.PI*1300*i/ac.sampleRate)*.2)*e;
+    }
+  }
+  const src=ac.createBufferSource();
+  const g=ac.createGain(); g.gain.value=.38;
+  src.buffer=buf; src.connect(g); g.connect(masterG);
+  src.start(t); allNodes.push(src);
+}
+
+// Ayoub rhythm: DUM . TEK KA . TEK (over 0.75s bar)
+const AYOUB=[
+  {t:0,     tp:'dum'},
+  {t:.375,  tp:'tek'},
+  {t:.5,    tp:'ka'},
+  {t:.625,  tp:'tek'},
+];
+
+function scheduleDrum(start,bars){
+  for(let b=0;b<bars;b++){
+    AYOUB.forEach(h=>makeDrum(AC,start+b*.75,h.tp));
+  }
+}
+
+function schedulePhrase(start){
+  if(!playing) return;
+  const ph=PHRASES[phraseIdx%PHRASES.length]; phraseIdx++;
+  const nd=.36, gap=.04;
+  ph.forEach((idx,i)=>{
+    const {f,d}=RAST[idx];
+    makeOud(AC,f,d,start+i*(nd+gap),nd);
+    if(i===ph.length-1&&Math.random()>.4)
+      makeOud(AC,f*2,d,start+i*(nd+gap)+.1,nd*.5,.08);
+  });
+  const phLen=ph.length*(nd+gap);
+  const bars=Math.ceil(phLen/.75)+1;
+  scheduleDrum(start,bars);
+  const rest=.35+Math.random()*.3;
+  seqTimer=setTimeout(()=>schedulePhrase(AC.currentTime+.05),(phLen+rest)*1000);
+}
+
+function makeDrone(ac,t){
+  const o=ac.createOscillator();
+  const o2=ac.createOscillator();
+  const g=ac.createGain();
+  o.type='sine'; o.frequency.value=130.81; // C3
+  o2.type='sine'; o2.frequency.value=196.00; // G3 (fifth)
+  o2.detune.value=3;
+  const g2=ac.createGain(); g2.gain.value=.5;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.06,t+1.5);
+  o.connect(g); o2.connect(g2); g2.connect(g);
+  g.connect(masterG);
+  o.start(t); o2.start(t);
+  allNodes.push(o,o2);
+  return {o,o2,g};
+}
+
+function startMusic(){
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  masterG=AC.createGain(); masterG.gain.value=.75;
+  reverb=makeReverb(AC); reverb.connect(masterG);
+  masterG.connect(AC.destination);
+  drone=makeDrone(AC,AC.currentTime);
+  schedulePhrase(AC.currentTime+.4);
+  startViz();
+}
+
+function stopMusic(){
+  clearTimeout(seqTimer);
+  allNodes.forEach(n=>{try{n.stop();}catch(e){}});
+  allNodes.length=0;
+  if(AC){AC.close();AC=null;}
+  stopViz();
+}
+
+// Button
+const playBtn=document.getElementById('play-btn');
+const btnLbl =document.getElementById('btn-lbl');
+playBtn.addEventListener('click',()=>{
+  playing=!playing;
+  if(playing){
+    startMusic();
+    playBtn.classList.add('on');
+    btnLbl.textContent='Stop Music';
+    playBtn.querySelector('.ico').textContent='■';
+  } else {
+    stopMusic();
+    playBtn.classList.remove('on');
+    btnLbl.textContent='Play Music';
+    playBtn.querySelector('.ico').textContent='♪';
+  }
+});
+
+/* ══════════════════════════════════════
+   VISUALISER
+══════════════════════════════════════ */
+const vizEl=document.getElementById('viz-bars');
+const bars=[...vizEl.querySelectorAll('span')];
+let vizRAF=null;
+const heights=bars.map(()=>Math.random()*20+6);
+function startViz(){
+  vizEl.classList.add('on');
+  function tick(){
+    bars.forEach((b,i)=>{
+      heights[i]+=(Math.random()-.5)*14;
+      heights[i]=Math.max(4,Math.min(34,heights[i]));
+      b.style.height=heights[i]+'px';
+      b.style.background=`hsl(${38+i*5},88%,${48+heights[i]}%)`;
+    });
+    if(playing) vizRAF=requestAnimationFrame(tick);
+  }
+  tick();
+}
+function stopViz(){
+  vizEl.classList.remove('on');
+  cancelAnimationFrame(vizRAF);
+}
+
+/* ══════════════════════════════════════
+   MJ MOONWALK IDLE ANIMATION
+══════════════════════════════════════ */
+const mj=document.getElementById('mj-wrap');
+let mjX=0,mjDir=1,mjMoving=false;
+function mjDance(){
+  if(mjMoving) return;
+  mjMoving=true;
+  let frames=0;
+  function step(){
+    frames++;
+    mjX+=mjDir*.8;
+    if(mjX>60||mjX<0) mjDir*=-1;
+    mj.style.transform=`translateX(${mjX}px) scaleX(${mjDir<0?-1:1})`;
+    if(frames<120) requestAnimationFrame(step);
+    else{ mjMoving=false; setTimeout(mjDance,3000+Math.random()*4000); }
+  }
+  step();
+}
+setTimeout(mjDance,2500);
+</script>
+</body>
+</html>
